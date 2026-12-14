@@ -14,6 +14,9 @@ nouvelle migration numérotée).
 | 000 | `migrations/000_create_schemas.sql` | `oracle-free-admin` | utilisateurs `staging`, `integration`, `mart` |
 | 001 | `migrations/001_staging_meteo_raw.sql` | `oracle-free-staging` | table d'exemple `meteo_raw` |
 | 002 | `migrations/002_staging_velib_raw.sql` | `oracle-free-staging` | table `velib_raw` (API Vélib') |
+| 003 | `migrations/003_staging_checkpoints.sql` | `oracle-free-staging` | table `checkpoints` (reprise des connecteurs) |
+| 004 | `migrations/004_staging_commandes_raw.sql` | `oracle-free-staging` | table `commandes_raw` (extraction PostgreSQL) |
+| 005 | `migrations/005_staging_github_issues_raw.sql` | `oracle-free-staging` | table `github_issues_raw` (API GitHub) |
 
 Dans SQL Developer : ouvrir le fichier, vérifier le nom de la connexion dans
 l'onglet, puis **F5** (exécuter le script).
@@ -24,6 +27,9 @@ En ligne de commande (SQLcl / sqlplus) :
 sql admin@localhost:1521/FREEPDB1   @migrations/000_create_schemas.sql
 sql staging/staging@localhost:1521/FREEPDB1 @migrations/001_staging_meteo_raw.sql
 sql staging/staging@localhost:1521/FREEPDB1 @migrations/002_staging_velib_raw.sql
+sql staging/staging@localhost:1521/FREEPDB1 @migrations/003_staging_checkpoints.sql
+sql staging/staging@localhost:1521/FREEPDB1 @migrations/004_staging_commandes_raw.sql
+sql staging/staging@localhost:1521/FREEPDB1 @migrations/005_staging_github_issues_raw.sql
 ```
 
 ## Vérifier
@@ -31,7 +37,7 @@ sql staging/staging@localhost:1521/FREEPDB1 @migrations/002_staging_velib_raw.sq
 Connexion `oracle-free-staging` :
 
 ```sql
-SELECT table_name FROM user_tables;   -- doit lister METEO_RAW et VELIB_RAW
+SELECT table_name FROM user_tables;   -- METEO_RAW, VELIB_RAW, CHECKPOINTS, COMMANDES_RAW, GITHUB_ISSUES_RAW
 DESC velib_raw;                        -- 8 colonnes
 ```
 
