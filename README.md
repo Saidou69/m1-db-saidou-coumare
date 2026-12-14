@@ -34,3 +34,44 @@ Connexion `oracle-free-staging` :
 SELECT table_name FROM user_tables;   -- doit lister METEO_RAW et VELIB_RAW
 DESC velib_raw;                        -- 8 colonnes
 ```
+
+## Environnement de la séance 2 : sources PostgreSQL et MinIO
+
+Deux conteneurs en plus d'Oracle :
+
+- `m1-postgres` : la base source `shop` (table `commandes`, 2 000 lignes,
+  `updated_at` tenu à jour par un trigger, fonction `simulate_activity()`).
+  Le script `docker/shop/01_shop.sql` est exécuté automatiquement à la création.
+- `m1-minio` : object storage compatible S3 (API sur le port 9000, console sur 9001).
+
+PostgreSQL est exposé sur le port **5433** de la machine (le 5432 est souvent
+déjà pris par un PostgreSQL local). MinIO ne publie plus d'image officielle sur
+Docker Hub : on utilise `pgsty/minio`, un fork maintenu, mêmes commandes.
+
+Les mots de passe vivent dans `docker/postgres.env` et `docker/minio.env`
+(ignorés par Git), créés à partir des fichiers `.example`.
+
+```bash
+cp docker/postgres.env.example docker/postgres.env   # puis remplir
+cp docker/minio.env.example docker/minio.env         # puis remplir
+
+docker run -d --name m1-postgres -p 5433:5432 \
+  --env-file docker/postgres.env \
+  -v "$PWD/docker/shop:/docker-entrypoint-initdb.d:ro" \
+  postgres:16
+
+docker run -d --name m1-minio -p 9000:9000 -p 9001:9001 \
+  --env-file docker/minio.env \
+  pgsty/minio server /data --console-address ":9001"
+```
+
+Vérifications :
+
+```bash
+docker exec -it m1-postgres psql -U shop -d shop -c "SELECT count(*) FROM commandes;"   # 2000
+docker exec -it m1-postgres psql -U shop -d shop -c "SELECT simulate_activity();"
+```
+
+Console MinIO : http://localhost:9001
+
+Après un redémarrage du PC : `docker start oracle-free m1-postgres m1-minio`.
