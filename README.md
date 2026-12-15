@@ -18,6 +18,8 @@ nouvelle migration numérotée).
 | 004 | `migrations/004_staging_commandes_raw.sql` | `oracle-free-staging` | table `commandes_raw` (extraction PostgreSQL) |
 | 005 | `migrations/005_staging_github_issues_raw.sql` | `oracle-free-staging` | table `github_issues_raw` (API GitHub) |
 | 006 | `migrations/006_staging_velib_rejets.sql` | `oracle-free-staging` | table `velib_rejets` (stations refusées, avec la raison) |
+| 007 | `migrations/007_staging_grant_integration.sql` | `oracle-free-staging` | droit de lecture de `velib_raw` pour `integration` |
+| 008 | `migrations/008_integration_velib_mesures.sql` | `oracle-free-integration` | table `velib_mesures` (mesures nettoyées) |
 
 Dans SQL Developer : ouvrir le fichier, vérifier le nom de la connexion dans
 l'onglet, puis **F5** (exécuter le script).
@@ -32,6 +34,8 @@ sql staging/staging@localhost:1521/FREEPDB1 @migrations/003_staging_checkpoints.
 sql staging/staging@localhost:1521/FREEPDB1 @migrations/004_staging_commandes_raw.sql
 sql staging/staging@localhost:1521/FREEPDB1 @migrations/005_staging_github_issues_raw.sql
 sql staging/staging@localhost:1521/FREEPDB1 @migrations/006_staging_velib_rejets.sql
+sql staging/staging@localhost:1521/FREEPDB1 @migrations/007_staging_grant_integration.sql
+sql integration/integration@localhost:1521/FREEPDB1 @migrations/008_integration_velib_mesures.sql
 ```
 
 ## Vérifier
