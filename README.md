@@ -17,6 +17,7 @@ nouvelle migration numérotée).
 | 003 | `migrations/003_staging_checkpoints.sql` | `oracle-free-staging` | table `checkpoints` (reprise des connecteurs) |
 | 004 | `migrations/004_staging_commandes_raw.sql` | `oracle-free-staging` | table `commandes_raw` (extraction PostgreSQL) |
 | 005 | `migrations/005_staging_github_issues_raw.sql` | `oracle-free-staging` | table `github_issues_raw` (API GitHub) |
+| 006 | `migrations/006_staging_velib_rejets.sql` | `oracle-free-staging` | table `velib_rejets` (stations refusées, avec la raison) |
 
 Dans SQL Developer : ouvrir le fichier, vérifier le nom de la connexion dans
 l'onglet, puis **F5** (exécuter le script).
@@ -30,6 +31,7 @@ sql staging/staging@localhost:1521/FREEPDB1 @migrations/002_staging_velib_raw.sq
 sql staging/staging@localhost:1521/FREEPDB1 @migrations/003_staging_checkpoints.sql
 sql staging/staging@localhost:1521/FREEPDB1 @migrations/004_staging_commandes_raw.sql
 sql staging/staging@localhost:1521/FREEPDB1 @migrations/005_staging_github_issues_raw.sql
+sql staging/staging@localhost:1521/FREEPDB1 @migrations/006_staging_velib_rejets.sql
 ```
 
 ## Vérifier
