@@ -22,6 +22,11 @@ nouvelle migration numérotée).
 | 008 | `migrations/008_integration_velib_mesures.sql` | `oracle-free-integration` | table `velib_mesures` (mesures nettoyées) |
 | 009 | `migrations/009_integration_grant_mart.sql` | `oracle-free-integration` | droit de lecture de `velib_mesures` pour `mart` |
 | 010 | `migrations/010_mart_velib_stations_vides.sql` | `oracle-free-mart` | table `velib_stations_vides` et vue `v_stations_vides` |
+| 011 | `migrations/011_staging_commandes_rejets.sql` | `oracle-free-staging` | table `commandes_rejets` |
+| 012 | `migrations/012_staging_grant_commandes.sql` | `oracle-free-staging` | droit de lecture de `commandes_raw` pour `integration` |
+| 013 | `migrations/013_integration_commandes.sql` | `oracle-free-integration` | table `commandes` (dernière version de chaque commande) |
+| 014 | `migrations/014_integration_grant_commandes.sql` | `oracle-free-integration` | droit de lecture de `commandes` pour `mart` |
+| 015 | `migrations/015_mart_ventes_jour.sql` | `oracle-free-mart` | table `ventes_jour` et vue `v_ventes_jour` |
 
 Dans SQL Developer : ouvrir le fichier, vérifier le nom de la connexion dans
 l'onglet, puis **F5** (exécuter le script).
@@ -40,6 +45,11 @@ sql staging/staging@localhost:1521/FREEPDB1 @migrations/007_staging_grant_integr
 sql integration/integration@localhost:1521/FREEPDB1 @migrations/008_integration_velib_mesures.sql
 sql integration/integration@localhost:1521/FREEPDB1 @migrations/009_integration_grant_mart.sql
 sql mart/mart@localhost:1521/FREEPDB1 @migrations/010_mart_velib_stations_vides.sql
+sql staging/staging@localhost:1521/FREEPDB1 @migrations/011_staging_commandes_rejets.sql
+sql staging/staging@localhost:1521/FREEPDB1 @migrations/012_staging_grant_commandes.sql
+sql integration/integration@localhost:1521/FREEPDB1 @migrations/013_integration_commandes.sql
+sql integration/integration@localhost:1521/FREEPDB1 @migrations/014_integration_grant_commandes.sql
+sql mart/mart@localhost:1521/FREEPDB1 @migrations/015_mart_ventes_jour.sql
 ```
 
 ## Vérifier
